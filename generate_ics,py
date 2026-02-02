@@ -1,0 +1,23 @@
+from datetime import datetime
+import json
+
+with open("data/horario.json", "r", encoding="utf-8") as f:
+    cursos = json.load(f)
+
+def time_to_ics(hora):
+    return hora.replace(":", "") + "00"
+
+print("BEGIN:VCALENDAR")
+print("VERSION:2.0")
+print("PRODID:-//Horario Universidad//ES")
+
+for c in cursos:
+    print("BEGIN:VEVENT")
+    print(f"SUMMARY:{c['curso']}")
+    print(f"LOCATION:{c['aula']}")
+    print(f"DTSTART:20260310T{time_to_ics(c['inicio'])}")
+    print(f"DTEND:20260310T{time_to_ics(c['fin'])}")
+    print(f"RRULE:FREQ=WEEKLY;BYDAY={c['dia']}")
+    print("END:VEVENT")
+
+print("END:VCALENDAR")

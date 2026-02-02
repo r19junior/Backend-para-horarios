@@ -1,0 +1,16 @@
+[
+  {
+    "curso": "Álgebra Lineal",
+    "dia": "MO",
+    "inicio": "08:00",
+    "fin": "10:00",
+    "aula": "A-203"
+  },
+  {
+    "curso": "Programación I",
+    "dia": "WE",
+    "inicio": "10:00",
+    "fin": "12:00",
+    "aula": "Lab 1"
+  }
+]
